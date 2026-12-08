@@ -11,7 +11,7 @@ import { useTheme } from '@/context/ThemeContext';
 import { useDrive } from '@/context/DriveContext';
 import { useCollaboration } from '@/context/CollaborationContext';
 import { XMarkIcon } from '@heroicons/react/24/outline';
-import * as Delta from 'quill-delta';
+import Delta from 'quill-delta';
 import CollaborationToolbar from '@/components/collaboration/CollaborationToolbar';
 import { useNotification } from '@/system/services/NotificationRegistry';
 
@@ -204,8 +204,8 @@ const Notes = ({
   useEffect(() => {
     if (!socket) return;
 
-    socket.on('document-state', (content) => {
-      setDocumentState({ content: new Delta(content), version: 0 });
+    socket.on('document-state', ({ content, version }) => {
+      setDocumentState({ content: new Delta(content), version });
     });
 
     socket.on('document-update', ({ delta, version, userId }) => {

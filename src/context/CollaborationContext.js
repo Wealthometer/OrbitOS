@@ -38,11 +38,8 @@ export const CollaborationProvider = ({ children }) => {
   const { showNotification } = useNotification();
 
   useEffect(() => {
-    // Initialize socket connection
-    const socket = io({
-      path: '/api/socket/io',
-      auth: { token: localStorage.getItem('token') },
-    });
+    // The login cookie is sent with the handshake, so no token is needed.
+    const socket = io({ path: '/api/socket/io', withCredentials: true });
 
     socket.on('connect', () => {
       dispatch({ type: 'SET_SOCKET', payload: socket });
